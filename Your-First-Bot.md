@@ -16,7 +16,7 @@ Open the project folder `echo_bot` in your favorite text editor and then open th
 dependencies:
   tourmaline:
     github: watzon/tourmaline
-    version: 0.8.0
+    branch: master
 ```
 
 Enter `shards install` into your terminal and wait for the install to finish. Congratulations, you now have a Crystal project set up to work with Tourmaline. If you've done a project in Crystal before you probably skipped this section and I don't blame you.
