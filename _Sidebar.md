@@ -11,5 +11,6 @@
 
 ## API
 
-1. [Inline Actions](https://github.com/watzon/tourmaline/wiki/Inline-Actions)
-2. [Payments](https://github.com/watzon/tourmaline/wiki/Payments)
+1. [Webhooks](https://github.com/watzon/tourmaline/wiki/Webhooks)
+2. [Inline Actions](https://github.com/watzon/tourmaline/wiki/Inline-Actions)
+3. [Payments](https://github.com/watzon/tourmaline/wiki/Payments)
