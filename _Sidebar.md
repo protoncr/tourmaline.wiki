@@ -1,14 +1,14 @@
 ## Intro
 
-[Home](https://github.com/watzon/tourmaline/wiki)
-[Your First Bot](https://github.com/watzon/tourmaline/wiki/Your-First-Bot)
+1. [Home](https://github.com/watzon/tourmaline/wiki)
+2. [Your First Bot](https://github.com/watzon/tourmaline/wiki/Your-First-Bot)
 
 ## Basics
 
-[Commands](https://github.com/watzon/tourmaline/wiki/Commands)
-[Listening for Events](https://github.com/watzon/tourmaline/wiki/Listening-for-Events)
-[Middleware](https://github.com/watzon/tourmaline/wiki/Middleware)
+1. [Commands](https://github.com/watzon/tourmaline/wiki/Commands)
+2. [Listening for Events](https://github.com/watzon/tourmaline/wiki/Listening-for-Events)
+3. [Middleware](https://github.com/watzon/tourmaline/wiki/Middleware)
 
 ## API
 
-[Inline Actions](https://github.com/watzon/tourmaline/wiki/Inline-Actions)
+1. [Inline Actions](https://github.com/watzon/tourmaline/wiki/Inline-Actions)
