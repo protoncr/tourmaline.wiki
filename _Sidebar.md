@@ -18,3 +18,4 @@
 ## Extras
 
 1. [Kemal Middleware](https://github.com/watzon/tourmaline/wiki/Kemal-Middleware)
+2. [Emoji Support](https://github.com/watzon/tourmaline/wiki/Emoji-Support)
