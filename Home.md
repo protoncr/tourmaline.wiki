@@ -6,4 +6,4 @@ This wiki has been designed to help you get started with Tourmaline, the Telegra
 
 ### Contributing to This Wiki
 
-If you feel like something is missing, incorrect, outdated, or in any way can be improved upon feel free to make an issue or edit it yourself.I'd like to make this as user friendly as possible.
+If you feel like something is missing, incorrect, outdated, or in any way can be improved upon feel free to make an issue or edit it yourself. I'd like to make this as user friendly as possible.
