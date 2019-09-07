@@ -7,12 +7,10 @@ What is a framework without middleware? Nothing, that's what. Middleware gives y
 You can create custom middleware by extending the [`Tourmaline::Middleware`](https://watzon.github.io/tourmaline/Tourmaline/Middleware.html) class. Here's an example of a middleware that prints every text message to the console:
 
 ```crystal
-class TextMiddleware < TGBot::Middleware
-  # All middlware include a reference to the parent bot.
-  # @bot : Tourmaline::Bot
-  # getter bot : Tourmaline::Bot
-
-  def call(update : Update)
+class TextMiddleware < Tourmaline::Middleware
+  include Tourmaline
+  def call(context : Middleware::Context)
+    update = context.update
     if message = update.message
       if user = message.from_user
         if text = message.text
@@ -24,4 +22,4 @@ class TextMiddleware < TGBot::Middleware
 end
 ```
 
-You can add this middleware to your bot with `bot.use(TextMiddleware)`.
+You can add this middleware to your bot with `bot.use(TextMiddleware.new)`. The `context` provided to the `call` method contains two properties currently, a reference to your `bot` and the `update`. Update is a struct, not a class, so it is passed by reference and is not editable.
