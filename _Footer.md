@@ -1,0 +1,1 @@
+Tourmaline (and [many other projects](https://github.com/watzon?tab=repositories)) was written by [watzon](https://watzon.tech). It is free software, but if you feel so inclined you could sponsor its development on [Patreon](https://patreon.com/watzon). Thank you for using my projects!
