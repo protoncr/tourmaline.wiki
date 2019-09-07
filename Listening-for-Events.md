@@ -16,3 +16,15 @@ def text_listener(update)
   end
 end
 ```
+
+## Non-annotation Method
+
+As with commands you can also add event listeners without using an annotation.
+
+```crystal
+bot.on(:text) do |update|
+  if message = update.message
+    logger.debug("Text: #{message.text}")
+  end
+end
+```
