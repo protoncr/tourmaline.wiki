@@ -6,8 +6,9 @@
 ## Basics
 
 1. [Commands](https://github.com/watzon/tourmaline/wiki/Commands)
-2. [Listening for Events](https://github.com/watzon/tourmaline/wiki/Listening-for-Events)
-3. [Middleware](https://github.com/watzon/tourmaline/wiki/Middleware)
+2. [Pattern Matching](https://github.com/watzon/tourmaline/wiki/Pattern-Matching)
+3. [Listening for Events](https://github.com/watzon/tourmaline/wiki/Listening-for-Events)
+4. [Middleware](https://github.com/watzon/tourmaline/wiki/Middleware)
 
 ## API
 
