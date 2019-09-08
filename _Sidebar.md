@@ -13,7 +13,8 @@
 
 1. [Webhooks](https://github.com/watzon/tourmaline/wiki/Webhooks)
 2. [Inline Actions](https://github.com/watzon/tourmaline/wiki/Inline-Actions)
-3. [Payments](https://github.com/watzon/tourmaline/wiki/Payments)
+3. [Reply Keyboards](https://github.com/watzon/tourmaline/wiki/Reply-Keyboards)
+4. [Payments](https://github.com/watzon/tourmaline/wiki/Payments)
 
 ## Extras
 
