@@ -19,7 +19,7 @@ def on_inline_query(update)
       )
     ] of Tourmaline::Model::InlineQueryResult
 
-    answer_inline_query(query.id, results)
+    query.answer(results)
   end
 end
 ```
