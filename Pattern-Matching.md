@@ -9,7 +9,7 @@ Tourmaline comes with an annotation called `Hears` which accepts a pattern and w
 ```crystal
 @[Hears(/^Hello/)
 def on_hello(message)
-  send_message(message.chat.id, "Hello to you", reply_to_message_id: message.message_id)
+  message.reply("Hello to you")
 end
 ```
 
