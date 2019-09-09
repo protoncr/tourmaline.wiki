@@ -14,10 +14,7 @@ REPLY_MARKUP = Tourmaline::Model::ReplyKeyboardMarkup.new([
 
 @[Command(["start", "help"])]
 def help_command(message, params)
-  send_message(
-    message.chat.id,
-    "😺 Use commands: /kitty and /kittygif",
-    reply_markup: REPLY_MARKUP)
+  message.chat.send_message("😺 Use commands: /kitty and /kittygif", reply_markup: REPLY_MARKUP)
 end
 ```
 
@@ -36,10 +33,7 @@ REPLY_MARKUP = Markup.keyboard([
 
 @[Command(["start", "help"])]
 def help_command(message, params)
-  send_message(
-    message.chat.id,
-    "😺 Use commands: /kitty and /kittygif",
-    reply_markup: REPLY_MARKUP)
+  message.chat.send_message("😺 Use commands: /kitty and /kittygif", reply_markup: REPLY_MARKUP)
 end
 ```
 
@@ -70,10 +64,7 @@ REPLY_MARKUP = Markup.inline_keyboard([
 
 @[Command(["start", "help"])]
 def help_command(message, params)
-  send_message(
-    message.chat.id,
-    "😺 Choose an option below",
-    reply_markup: REPLY_MARKUP)
+  message.chat.send_message("😺 Choose an option below", reply_markup: REPLY_MARKUP)
 end
 
 @[On(:callback_query)]
@@ -84,12 +75,11 @@ def kitty_command(update)
       api = API_URL + "?time=#{Time.now}&format=src&type="
       cmd = query.data
 
+      message.chat.send_chat_action(:upload_photo)
       if cmd == "pic"
-        send_chat_action(message.chat.id, :upload_photo)
-        send_photo(message.chat.id, api + "jpg")
+        message.chat.send_photo(api + "jpg")
       else
-        send_chat_action(message.chat.id, :upload_document)
-        send_document(message.chat.id, api + "gif")
+        message.chat.send_document(api + "gif")
       end
     end
   end
