@@ -14,7 +14,7 @@ def echo_command(message, params)
   text = params.join(" ")
 
   # Send the text back to the user
-  send_message(message.chat.id, text)
+  message.chat.send_message(text)
 end
 ```
 
@@ -42,7 +42,7 @@ The annotation is nice and all, but what if you want to add a command after the 
 # ... define your bot
 
 bot.command("/help") do |message, params|
-  bot.send_message(message.chat.id, "This is a help message")
+  message.chat.send_message("This is a help message")
 end
 ```
 
