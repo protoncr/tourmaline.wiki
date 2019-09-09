@@ -63,7 +63,9 @@ Ok, now it's time to make our bot do something. Inside of the `EchoBot` class en
 @[Tourmaline::Command("echo")]
 def echo_command(message, params)
   text = params.join(" ")
-  send_message(message.chat.id, text)
+  message.chat.send_message(text)
+  # alternatively you can do
+  # send_message(message.chat.id, text)
 end
 ```
 
@@ -86,7 +88,7 @@ class EchoBot < Tourmaline::Bot
   @[Tourmaline::Command("echo")]
   def echo_command(message, params)
     text = params.join(" ")
-    send_message(message.chat.id, text)
+    message.chat.send_message(text)
   end
 end
 
