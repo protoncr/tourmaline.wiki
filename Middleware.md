@@ -9,6 +9,11 @@ You can create custom middleware by extending the [`Tourmaline::Middleware`](htt
 ```crystal
 class TextMiddleware < Tourmaline::Middleware
   include Tourmaline
+  
+  # Names must be unique. This may be removed in favor of
+  # the class name
+  getter name = "text_middleware"
+  
   def call(context : Middleware::Context)
     update = context.update
     if message = update.message
