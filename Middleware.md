@@ -16,12 +16,10 @@ class TextMiddleware < Tourmaline::Middleware
   
   def call(context : Middleware::Context)
     update = context.update
-    if message = update.message
-      if user = message.from
-        if text = message.text
-          puts "#{user.first_name}: #{text}"
-        end
-      end
+    if (message = update.message) &&
+         (user = message.from) &&
+           (text = message.text)
+        puts "#{user.first_name}: #{text}"
     end
   end
 end
