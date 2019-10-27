@@ -12,7 +12,7 @@ class TextMiddleware < Tourmaline::Middleware
   
   # Names must be unique. This may be removed in favor of
   # the class name
-  getter name = "text_middleware"
+  getter name : String = "text_middleware"
   
   def call(context : Middleware::Context)
     update = context.update
