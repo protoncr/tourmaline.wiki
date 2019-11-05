@@ -61,19 +61,16 @@ Ok, now it's time to make our bot do something. Inside of the `EchoBot` class en
 
 ```crystal
 @[Tourmaline::Command("echo")]
-def echo_command(message, params)
-  text = params.join(" ")
-  message.chat.send_message(text)
-  # alternatively you can do
-  # send_message(message.chat.id, text)
+def echo_command(ctx : Tourmaline::Context)
+  ctx.message.respond(ctx.text)
 end
 ```
 
-What's happening here?! It's pretty simple actually. Starting with the second line:
+What's happening here?! It's pretty simple actually.
 
-- We create a method called `echo_command` which takes 2 arguments. The first argument is the message which the command is receiving. This message contains a lot of information, such as the who the message is from, if it's responding to another message, etc. The second argument is the parameters passed to the command.
-- Inside the `echo_command` method we join the params into one single string separated by spaces and then send the params back to the user in a new message.
-- We then decorate the method with an `annotation` called `Tourmaline::Command` and give the command the name `echo`. Commands start with a `/`, so the full command is `/echo`.
+- First we use the `Tourmaline::Command` annotation to register the command we're going to create. The name of this command is `echo`.
+- We create a method called `echo_command` which receives a [`Tourmaline::Context`](https://watzon.github.io/tourmaline/Tourmaline/Context.html) object as a parameter.
+- Inside the `echo_command` method we use the `respond` method that exists on `Message` objects to respond with the same text that was sent.
 
 Let's run our bot again and try it out. On the terminal once again run `crystal run ./src/echo_bot.cr`. You should see the same message as before. Now in Telegram open up a private chat with your bot and send the message `/echo this is coming from tourmaline`, or anything else you want.
 
@@ -86,9 +83,8 @@ require "tourmaline"
 
 class EchoBot < Tourmaline::Bot
   @[Tourmaline::Command("echo")]
-  def echo_command(message, params)
-    text = params.join(" ")
-    message.chat.send_message(text)
+  def echo_command(ctx : Tourmaline::Context)
+    ctx.message.respond(ctx.text)
   end
 end
 
