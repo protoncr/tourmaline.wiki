@@ -7,26 +7,21 @@ Commands allow users to interact with your bot by prefixing their input with a s
 Adding a command to your bot is super easy in Tourmaline using annotations. Any method in your bot can be annotated and instantly transformed into a command. Here's an example of a simple `echo` command:
 
 ```crystal
-@[Command("echo")]
-def echo_command(message, params)
-  # Since the params are actually the text we want to annotate
-  # join them into a single string
-  text = params.join(" ")
-
-  # Send the text back to the user
-  message.chat.send_message(text)
+@[Tourmaline::Command("echo")]
+def echo_command(ctx : Tourmaline::Context)
+  ctx.message.respond(ctx.text)
 end
 ```
 
-As you can see, the method `echo_command` takes two parameters. The `message` parameter is a [`Tourmaline::Model::Message`](https://watzon.github.io/tourmaline/Tourmaline/Model/Message.html) and the `params` parameter is an `Array(String)` containing everything that came after the message.
+As you can see, the method `echo_command` takes a single parameter, `ctx`, which is a [`Tourmaline::Context`](https://watzon.github.io/tourmaline/Tourmaline/Context.html) object. This object contains a reference to the bot, the message, the full update, the message text, and the name of the command. It also implements all the same methods as `Tourmaline::Bot`.
 
-The `Command` annotation also takes an additional optional parameter called `prefix`. The `prefix` defaults to `/`, but it can be changed to any single character. For instance
+The `Command` annotation also takes a couple of parameters in addition to the command name. Here is an example of a command annotation with a custom prefix, that can only be run in private chats with the bot.
 
 ```crystal
-@[Command("echo", prefix: '.')]
+@[Command("echo", prefix: "!", private_only: true)]
 ```
 
-Now the echo command can be called with `.echo` instead of `/echo`. Keep in mind that only commands prefixed with a forward slash are officially supported by Telegram.
+Now the echo command can be called with `!echo` instead of `/echo`. Keep in mind that only commands prefixed with a forward slash are appear as message entities.
 
 The `Command` annotation can also be used to alias multiple commands to the same method. You can do that by making the command name an array instead of a string.
 
