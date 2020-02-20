@@ -43,7 +43,7 @@ You can check out the documentation for the [`Markup`](https://watzon.github.io/
 
 Telegram also allows the creation of inline keyboards. Inline keyboards, as the name states, are displayed inline right below the message they're attached to, rather than being attached below the message area. Let's try to do the same thing as before, but with an inline keyboard.
 
-```crytal
+```crystal
 class KittyBot < Tourmaline::Client
   REPLY_MARKUP = Markup.inline_buttons([
     Markup.callback_button("pic", "pic")
