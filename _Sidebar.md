@@ -5,10 +5,10 @@
 
 ## Basics
 
-1. [Commands](https://github.com/watzon/tourmaline/wiki/Commands)
-2. [Pattern Matching](https://github.com/watzon/tourmaline/wiki/Pattern-Matching)
-3. [Listening for Events](https://github.com/watzon/tourmaline/wiki/Listening-for-Events)
-4. [Handlers](https://github.com/watzon/tourmaline/wiki/Handlers)
+1. [Handlers](https://github.com/watzon/tourmaline/wiki/Handlers)
+2. [Commands](https://github.com/watzon/tourmaline/wiki/Commands)
+3. [Pattern Matching](https://github.com/watzon/tourmaline/wiki/Pattern-Matching)
+4. [Listening for Events](https://github.com/watzon/tourmaline/wiki/Listening-for-Events)
 
 ## API
 
