@@ -27,28 +27,14 @@ You should end up with a keyboard that looks like this:
 As you may have noticed, the keyboard creation process is pretty verbose. Luckily there is a module to help you out. The [`Markup`](https://watzon.github.io/tourmaline/Tourmaline/Markup.html) module includes a number of keyboard related convenience methods. Let's modify the previous code block using `Markup` instead.
 
 ```crystal
-REPLY_MARKUP = Markup.keyboard([
+REPLY_MARKUP = Markup.buttons([
   ["/kitty"], ["/kittygif"],
-])
+]).keyboard
 
 @[Command(["start", "help"])]
 def help_command(message, params)
   message.chat.send_message("😺 Use commands: /kitty and /kittygif", reply_markup: REPLY_MARKUP)
 end
-```
-
-So much better! The `Markup.keyboard` method returns a `ReplyKeyboardMarkup` instance, and accepts an `Array(Array(String | NamedTuple | Model::KeyboardButton))` as a first argument. If I had wanted to I could have also done REPLY_MARKUP a number of different ways and gotten the same result. For instance:
-
-```crystal
-# This uses the NamedTuples to create a new keyboard button
-REPLY_MARKUP = Markup.keyboard([
-  [{text: /kitty"}], [{text: "/kittygif"}],
-])
-
-# The Markup.button method creates a text button
-REPLY_MARKUP = Markup.keyboard([
-  [Markup.button("/kitty")], [Markup.button("/kittygif")],
-])
 ```
 
 You can check out the documentation for the [`Markup`](https://watzon.github.io/tourmaline/Tourmaline/Markup.html) module for more information.
@@ -58,30 +44,27 @@ You can check out the documentation for the [`Markup`](https://watzon.github.io/
 Telegram also allows the creation of inline keyboards. Inline keyboards, as the name states, are displayed inline right below the message they're attached to, rather than being attached below the message area. Let's try to do the same thing as before, but with an inline keyboard.
 
 ```crytal
-REPLY_MARKUP = Markup.inline_keyboard([
-  [{text: "pic", callback_data: "pic"}, {text: "gif", callback_data: "gif"}],
-])
+REPLY_MARKUP = Markup.inline_buttons([
+  Markup.callback_button("pic", "pic")
+  Markup.callback_button("gif", "gif"),
+]).inline_keyboard
 
 @[Command(["start", "help"])]
 def help_command(message, params)
   message.chat.send_message("😺 Choose an option below", reply_markup: REPLY_MARKUP)
 end
 
-@[On(:callback_query)]
-def kitty_command(update)
-  if query = update.callback_query
-    if message = query.message
-      # The time hack is to get around Telegram's image cache
-      api = API_URL + "?time=#{Time.now}&format=src&type="
-      cmd = query.data
+@[OnCallbackQuery]
+def kitty_command(ctx)
+  # The time hack is to get around Telegram's image cache
+  api = API_URL + "?time=#{Time.utc.to_unix}&format=src&type="
 
-      message.chat.send_chat_action(:upload_photo)
-      if cmd == "pic"
-        message.chat.send_photo(api + "jpg")
-      else
-        message.chat.send_document(api + "gif")
-      end
-    end
+  ctx.chat.send_chat_action(:upload_photo)
+  case ctx.data
+  when "pic"
+    ctx.respond_with_photo(api + "jpg")
+  when "gif"
+    ctx.respond_with_document(api + "gif")
   end
 end
 ```
