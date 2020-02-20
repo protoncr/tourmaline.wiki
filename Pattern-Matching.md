@@ -13,4 +13,4 @@ def on_hello(message)
 end
 ```
 
-Now any time your bot sees a message that starts with "Hello" it will respond with "Hello to you".
+Now any time your bot sees a message that starts with "Hello" it will respond with "Hello to you". As with the `Command` annotation, the `Hears` annotation has a handler counterpart in the `HearsHandler` which can be used instead.
